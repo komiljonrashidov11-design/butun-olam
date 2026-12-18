@@ -1,0 +1,27 @@
+# PITNAK TAXI UZBEKISTAN
+
+Bu Godot 4 uchun boshlang‘ich o‘yin loyihasi. Hozircha unda:
+- Damas 2 uchun soddalashtirilgan 3D GLB model;
+- sinov maydoni va yo‘l;
+- oddiy avtomobil harakat skripti;
+- klaviatura boshqaruvi mavjud.
+
+## Ochish
+1. Godot 4.3 yoki undan yangi versiyasini o‘rnating.
+2. Godot Project Manager → Import tugmasini bosing.
+3. Shu papkadagi `project.godot` faylini tanlang.
+4. Loyihani ishga tushiring.
+
+## Boshqaruv
+- W / yuqori strelka: gaz
+- S / pastki strelka: tormoz-orqaga
+- A / chap strelka: chapga burilish
+- D / o‘ng strelka: o‘ngga burilish
+- Space: qo‘l tormozi
+- Telefon: ekrandagi 4 ta tugma (chap, o‘ng, tormoz, gaz). Kompyuterda sichqoncha bilan ham bosib sinash mumkin (`mobile_controls.gd` → `always_visible`).
+
+## Muhim
+Bu hali to‘liq tayyor o‘yin emas, balki davom ettirish uchun starter loyiha. Damas modeli prototip bo‘lib, haqiqiy avtomobilning aniq CAD nusxasi emas. Pitnakning haqiqiy ko‘chalari, bino geometriyasi, mobil sensorli boshqaruv, missiyalar, tovushlar va Android eksporti keyingi bosqichlarda qo‘shiladi.
+
+## Claude Code uchun topshiriq
+`CLAUDE_TASK.md` faylini o‘qing va shu loyiha ichida vazifalarni bosqichma-bosqich bajaring.

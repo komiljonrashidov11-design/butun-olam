@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player_car.gd" id="1_drive"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/damas2_v2.glb" id="2_damas"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="3_cam"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_car"]
+size = Vector3(2.0, 2.0, 4.0)
+
+[node name="PlayerCar" type="CharacterBody3D"]
+script = ExtResource("1_drive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.24, 0)
+shape = SubResource("BoxShape_car")
+
+[node name="DamasModel" parent="." instance=ExtResource("2_damas")]
+rotation = Vector3(-1.5708, 0, 0)
+position = Vector3(0, -0.85, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+top_level = true
+current = true
+fov = 70.0
+near = 0.1
+far = 400.0
+script = ExtResource("3_cam")

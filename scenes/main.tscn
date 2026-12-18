@@ -1,0 +1,64 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player_car.tscn" id="2_car"]
+[ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="3_touch"]
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 1
+background_color = Color(0.48, 0.68, 0.84, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.75, 0.78, 0.82, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.62, 0.55, 0.38, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector2(220, 220)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(220, 0.3, 220)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_road"]
+albedo_color = Color(0.22, 0.22, 0.24, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_road"]
+material = SubResource("StandardMaterial3D_road")
+size = Vector2(12, 180)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.8, -0.5, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 80.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -0.15, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Road" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("PlaneMesh_road")
+
+[node name="Car" parent="." instance=ExtResource("2_car")]
+position = Vector3(0, 0.8, 8)
+
+[node name="WorldLabel" type="Label3D" parent="."]
+position = Vector3(0, 3, -12)
+text = "PITNAK TAXI UZBEKISTAN"
+font_size = 64
+
+[node name="MobileControls" type="CanvasLayer" parent="."]
+script = ExtResource("3_touch")

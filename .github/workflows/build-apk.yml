@@ -3,6 +3,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   GODOT_VERSION: "4.3"
 
@@ -70,3 +73,10 @@ jobs:
         with:
           name: PitnakTaxi-apk
           path: build/PitnakTaxi.apk
+
+      - name: Release sifatida chiqarish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-${{ github.run_number }}" build/PitnakTaxi.apk \
+            --title "Pitnak Taxi APK #${{ github.run_number }}" --notes "Debug APK" --target "${{ github.sha }}"

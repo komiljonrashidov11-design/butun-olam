@@ -49,6 +49,16 @@ jobs:
           } > "$S"
           cat "$S"
 
+      - name: Tashxis
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME JAVA_HOME=$JAVA_HOME"
+          ls "$ANDROID_HOME" "$ANDROID_HOME/cmdline-tools" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/platforms" || true
+          ls "$ANDROID_HOME/build-tools/34.0.0" | head -20 || true
+          ls ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable | head -50
+          cat ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/version.txt || true
+          ls -la ~/debug.keystore
+          grep -n "^export/android" ~/.config/godot/editor_settings-4.3.tres
+
       - name: APK eksport
         run: |
           mkdir -p build

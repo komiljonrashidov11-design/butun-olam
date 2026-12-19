@@ -41,6 +41,8 @@ func _physics_process(delta: float) -> void:
     else:
         velocity.y -= 20.0 * delta
     move_and_slide()
+    if get_slide_collision_count() > 0:
+        current_speed = velocity.dot(forward)   # devorga urilsa tezlik pasayadi
 
 func set_mobile_throttle(value: float) -> void:
     mobile_throttle = clamp(value, -1.0, 1.0)

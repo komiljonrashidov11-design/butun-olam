@@ -25,3 +25,6 @@ Bu hali to‘liq tayyor o‘yin emas, balki davom ettirish uchun starter loyiha.
 
 ## Claude Code uchun topshiriq
 `CLAUDE_TASK.md` faylini o‘qing va shu loyiha ichida vazifalarni bosqichma-bosqich bajaring.
+
+## v2: o'ynaladigan sinov shahri
+Kodda quriladigan kichik shahar (ko'chalar, binolar, daraxtlar), tezlik va pul ko'rsatkichi, "yo'lovchini oling -> manzilga olib boring" vazifasi. Bu Pitnakning haqiqiy xaritasi emas.

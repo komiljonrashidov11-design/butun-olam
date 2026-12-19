@@ -28,3 +28,6 @@ Bu hali to‘liq tayyor o‘yin emas, balki davom ettirish uchun starter loyiha.
 
 ## v2: o'ynaladigan sinov shahri
 Kodda quriladigan kichik shahar (ko'chalar, binolar, daraxtlar), tezlik va pul ko'rsatkichi, "yo'lovchini oling -> manzilga olib boring" vazifasi. Bu Pitnakning haqiqiy xaritasi emas.
+
+## v3: realistik yangilanish
+G'ildiraklar aylanadi va buriladi, kuzov egiladi, dvigatel tovushi (4 uzatma), yo'lakli kvartallar (bordyur), zebra, ko'cha chiroqlari, yo'ldagi 10 ta boshqa mashina (o'ng tomonlama harakat, chorrahada yo'l berish), tuman va kinematografik yorug'lik.

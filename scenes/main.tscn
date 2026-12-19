@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player_car.tscn" id="2_car"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://scripts/city_builder.gd" id="4_city"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="5_hud"]
 [ext_resource type="Script" path="res://scripts/mission.gd" id="6_mission"]
+
+[ext_resource type="Script" path="res://scripts/traffic.gd" id="7_traffic"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -49,6 +51,9 @@ script = ExtResource("4_city")
 
 [node name="Car" parent="." instance=ExtResource("2_car")]
 position = Vector3(0, 0.8, 30)
+
+[node name="Traffic" type="Node" parent="."]
+script = ExtResource("7_traffic")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("5_hud")

@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_car.gd" id="1_drive"]
 [ext_resource type="PackedScene" path="res://assets/vehicles/damas2_v2.glb" id="2_damas"]
 [ext_resource type="Script" path="res://scripts/follow_camera.gd" id="3_cam"]
+
+[ext_resource type="Script" path="res://scripts/wheel_rig.gd" id="4_wheels"]
+[ext_resource type="Script" path="res://scripts/engine_sound.gd" id="5_engine"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_car"]
 size = Vector3(2.0, 2.0, 4.0)
@@ -25,3 +28,9 @@ fov = 70.0
 near = 0.3
 far = 500.0
 script = ExtResource("3_cam")
+
+[node name="WheelRig" type="Node" parent="."]
+script = ExtResource("4_wheels")
+
+[node name="EngineSound" type="AudioStreamPlayer" parent="."]
+script = ExtResource("5_engine")

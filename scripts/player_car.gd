@@ -12,12 +12,17 @@ var current_speed := 0.0
 var mobile_throttle := 0.0
 var mobile_steer := 0.0              ## > 0 = chapga, < 0 = o'ngga
 var _steer_smooth := 0.0
+var throttle_amount := 0.0
+
+func _ready() -> void:
+    add_to_group("vehicles")
 
 func _physics_process(delta: float) -> void:
     var throttle := Input.get_axis("brake", "accelerate")
     var steer := Input.get_axis("steer_right", "steer_left")   # chap = +1
     throttle = clamp(throttle + mobile_throttle, -1.0, 1.0)
     steer = clamp(steer + mobile_steer, -1.0, 1.0)
+    throttle_amount = throttle
     _steer_smooth = move_toward(_steer_smooth, steer, steer_response * delta)
 
     if abs(throttle) > 0.01:

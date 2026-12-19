@@ -2,6 +2,7 @@ extends Node3D
 
 func _ready() -> void:
     _setup_input()
+    Settings.apply_graphics(self)
 
 func _setup_input() -> void:
     _add_key_action("accelerate", [KEY_W, KEY_UP])

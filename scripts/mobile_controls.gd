@@ -12,6 +12,8 @@ var _buttons: Array[TouchScreenButton] = []   # [left, right, brake, gas]
 
 func _ready() -> void:
     layer = 10
+    button_size = 150.0 * Settings.button_scale
+    margin = 36.0 * Settings.button_scale
     var specs := [
         ["steer_left", 180.0],   # strelka yo'nalishi (gradus): 180 = chapga
         ["steer_right", 0.0],
@@ -21,6 +23,7 @@ func _ready() -> void:
     for s in specs:
         var b := _make_button(s[0], s[1])
         add_child(b)
+        b.modulate.a = Settings.button_opacity
         _buttons.append(b)
     get_viewport().size_changed.connect(_layout)
     _layout()

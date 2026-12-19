@@ -28,7 +28,7 @@ func _setup_light_and_sky() -> void:
     if sun:
         sun.rotation_degrees = Vector3(-38.0, -35.0, 0.0)
         sun.light_color = Color(1.0, 0.94, 0.84)
-        sun.light_energy = 1.15
+        sun.light_energy = 0.85
         sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
         sun.directional_shadow_max_distance = 90.0
     var we := get_node_or_null("../WorldEnvironment") as WorldEnvironment
@@ -46,11 +46,11 @@ func _setup_light_and_sky() -> void:
     env.sky = sky
     env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     env.ambient_light_color = Color(0.72, 0.76, 0.82)
-    env.ambient_light_energy = 0.75
+    env.ambient_light_energy = 0.42
     env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
     env.fog_enabled = true
     env.fog_light_color = Color(0.78, 0.86, 0.94)
-    env.fog_density = 0.0025
+    env.fog_density = 0.002
     we.environment = env
 
 # ---------- materiallar ----------
@@ -97,7 +97,7 @@ func _near_street(t: float, margin: float) -> bool:
 func _setup_ground() -> void:
     var gm := get_node_or_null("../Ground/Mesh") as MeshInstance3D
     if gm:
-        gm.material_override = _world_mat(Color(0.6, 0.52, 0.36), 0.2)
+        gm.material_override = _world_mat(Color(0.5, 0.43, 0.3), 0.2)
 
 # ---------- ko'chalar ----------
 func _build_roads() -> void:

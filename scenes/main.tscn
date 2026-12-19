@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player_car.tscn" id="2_car"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://scripts/mission.gd" id="6_mission"]
 
 [ext_resource type="Script" path="res://scripts/traffic.gd" id="7_traffic"]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="8_pause"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -60,6 +62,9 @@ script = ExtResource("5_hud")
 
 [node name="Mission" type="Node" parent="."]
 script = ExtResource("6_mission")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("8_pause")
 
 [node name="MobileControls" type="CanvasLayer" parent="."]
 script = ExtResource("3_touch")

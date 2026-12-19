@@ -31,3 +31,6 @@ Kodda quriladigan kichik shahar (ko'chalar, binolar, daraxtlar), tezlik va pul k
 
 ## v3: realistik yangilanish
 G'ildiraklar aylanadi va buriladi, kuzov egiladi, dvigatel tovushi (4 uzatma), yo'lakli kvartallar (bordyur), zebra, ko'cha chiroqlari, yo'ldagi 10 ta boshqa mashina (o'ng tomonlama harakat, chorrahada yo'l berish), tuman va kinematografik yorug'lik.
+
+## v4: bosh menyu
+Bosh menyu (`scenes/menu.tscn`): BOSHLASH, SOZLAMALAR, TIL, CHIQISH. Til (O'zbek/Русский/English) va sozlamalar `user://settings.cfg` ga saqlanadi (`scripts/settings.gd` — autoload). O'yin ichida pauza tugmasi va bosh menyuga qaytish bor.

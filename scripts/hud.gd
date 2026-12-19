@@ -7,6 +7,7 @@ var mission_label: Label
 var flash_label: Label
 var arrow: Control
 var _flash_tween: Tween
+var _money := 0
 
 func _ready() -> void:
     layer = 5
@@ -59,13 +60,14 @@ func _fmt(n: int) -> String:
     return out
 
 func set_speed(kmh: float) -> void:
-    speed_label.text = "%d km/soat" % int(round(kmh))
+    speed_label.text = "%d %s" % [int(round(kmh)), Settings.t("kmh")]
 
 func set_money(m: int) -> void:
-    money_label.text = "%s so'm" % _fmt(m)
+    _money = m
+    money_label.text = "%s %s" % [_fmt(m), Settings.t("som")]
 
 func set_mission(text: String, dist: float, angle: float) -> void:
-    mission_label.text = "%s: %d m" % [text, int(dist)]
+    mission_label.text = "%s: %d %s" % [text, int(dist), Settings.t("m_unit")]
     arrow.call("set_angle", angle)
 
 func flash(text: String) -> void:

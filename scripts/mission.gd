@@ -82,7 +82,7 @@ func _next_pickup() -> void:
     picking_up = true
     target = _random_spot(car.global_position, 60.0, 200.0)
     _set_marker(target, Color(1.0, 0.85, 0.1))
-    hud.flash("Yangi yo'lovchi!")
+    hud.flash(Settings.t("m_new"))
 
 func _physics_process(_delta: float) -> void:
     var d := _flat_dist(car.global_position, target)
@@ -92,17 +92,17 @@ func _physics_process(_delta: float) -> void:
             pickup_pos = target
             target = _random_spot(pickup_pos, 100.0, 260.0)
             _set_marker(target, Color(0.2, 0.9, 0.3))
-            hud.flash("Yo'lovchi o'tirdi!")
+            hud.flash(Settings.t("m_in"))
         else:
             var fare := int(_flat_dist(pickup_pos, target) * FARE_PER_METER / 500.0) * 500
             money += fare
             hud.set_money(money)
-            hud.flash("+%d so'm" % fare)
+            hud.flash("+%d %s" % [fare, Settings.t("som")])
             _next_pickup()
         d = _flat_dist(car.global_position, target)
     var to_t := Vector3(target.x - car.global_position.x, 0.0, target.z - car.global_position.z)
     var fwd := -car.global_transform.basis.z
     fwd.y = 0.0
     var ang := fwd.signed_angle_to(to_t, Vector3.UP)
-    hud.set_mission("Yo'lovchini oling" if picking_up else "Manzilga boring", d, -ang)
+    hud.set_mission(Settings.t("m_pickup") if picking_up else Settings.t("m_drop"), d, -ang)
     hud.set_speed(absf(car.current_speed) * 3.6)

@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 
     if abs(current_speed) > 0.15:
         # Godot'da +rotate_y = chapga. Orqaga yurganda burilish teskari bo'ladi.
-        rotate_y(_steer_smooth * steering_speed * delta * clamp(abs(current_speed) / 5.0, 0.25, 1.0) * signf(current_speed))
+        rotate_y(_steer_smooth * steering_speed * Settings.steer_sens * delta * clamp(abs(current_speed) / 5.0, 0.25, 1.0) * signf(current_speed))
 
     var forward := -global_transform.basis.z
     velocity.x = forward.x * current_speed

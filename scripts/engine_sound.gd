@@ -2,13 +2,15 @@ extends AudioStreamPlayer
 ## Dvigatel tovushi: tayyor fayl o'rniga kodda yasalgan takrorlanuvchi ton.
 ## Tezlikka qarab balandligi o'zgaradi, 4 ta uzatma bor.
 
-const RATE := 22050
+const RATE := 11025
 const GEARS := [0.0, 5.0, 9.0, 13.0, 17.5]
 var car: Node
 var _pitch := 1.0
 
 func _ready() -> void:
     car = get_parent()
+    if AudioServer.get_bus_index("SFX") != -1:
+        bus = &"SFX"
     stream = _make_stream()
     volume_db = -9.0
     pitch_scale = 1.0

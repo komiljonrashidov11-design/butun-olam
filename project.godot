@@ -3,9 +3,13 @@ config_version=5
 
 [application]
 config/name="Pitnak Taxi Uzbekistan"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/menu.tscn"
 config/icon="res://icon.svg"
 config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+
+Settings="*res://scripts/settings.gd"
 
 [display]
 window/size/viewport_width=1280
